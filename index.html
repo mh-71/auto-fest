@@ -132,9 +132,9 @@ input[aria-invalid=true]{border-color:var(--red)}
  <div class="photo"><div class="ph-in" id="phin"><canvas class="pc" width="1044" height="1044"></canvas></div></div>
  <div class="nm"><span class="o-name">Your Name Here</span></div>
  <div class="nm-line"></div>
- <div class="sid"><span class="o-id">WUB 30/23/01/35</span></div>
+ <div class="sid"><span class="o-id">&nbsp;</span></div>
  <div class="logos"><img class="lg1" alt="WUB logo"><img class="lg3" alt="Department of Automobile Engineering logo"><img class="lg2" alt="WUB Automobile Club logo"></div>
- <div class="batch o-batch">Batch: 01/A</div>
+ <div class="batch o-batch">Batch</div>
 </div>
 
 <div class="ab logo-sh"></div>
@@ -315,8 +315,8 @@ const fitName=root=>{
 };
 const txt=()=>{
  stage.querySelector('.o-name').textContent=$('nm').value.trim()||'Your Name Here';
- stage.querySelector('.o-id').textContent=$('id').value.trim()||'WUB 30/23/01/35';
- stage.querySelector('.o-batch').textContent='Batch: '+($('bt').value.trim().replace(/^batch\s*:?\s*/i,'')||'01/A');
+ {const v=$('id').value.trim().replace(/\s+/g,' ');stage.querySelector('.o-id').textContent=!v?'\u00a0':/^wub/i.test(v)?v.replace(/^wub\s*/i,'WUB '):'WUB '+v;}
+ {const b=$('bt').value.trim().replace(/^batch\s*:?\s*/i,'');stage.querySelector('.o-batch').textContent=b?'Batch: '+b:'Batch';}
  fitName(stage);
 };
 ['nm','id','bt'].forEach(k=>$(k).addEventListener('input',txt));
