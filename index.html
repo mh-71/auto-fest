@@ -75,17 +75,17 @@ input[aria-invalid=true]{border-color:var(--red)}
 .c-stripes{position:absolute;right:0;top:0;width:200px;height:150px;opacity:.09;background:linear-gradient(115deg,#fff 0 50%,transparent 50% 100%);background-size:56px 150px}
 .c-head b{font-size:56px;font-weight:800;letter-spacing:.5px;position:relative}
 .c-rule{height:7px;background:#fff}.c-rule2{height:12px;background:#d7232f}
-.photo{width:296px;height:296px;border-radius:50%;margin:28px auto 0;border:5px solid #d7232f;padding:6px;background:#fff}
-.ph-in{width:274px;height:274px;border-radius:50%;background:#eceff4;overflow:hidden;position:relative;touch-action:none}
-.ph-in canvas{width:274px;height:274px;display:block;border-radius:50%}
+.photo{width:330px;height:330px;border-radius:30px;margin:22px auto 0;border:5px solid #d7232f;padding:6px;background:#fff}
+.ph-in{width:308px;height:308px;border-radius:20px;background:#eceff4;overflow:hidden;position:relative;touch-action:none}
+.ph-in canvas{width:308px;height:308px;display:block;border-radius:20px}
 .ph-in.has{cursor:grab}.ph-in.has:active{cursor:grabbing}
-.nm{color:#0e2a6b;font-size:38px;font-weight:800;text-align:center;margin-top:24px;line-height:1.1;padding:0 16px;white-space:nowrap;height:42px;display:flex;align-items:center;justify-content:center}
+.nm{color:#0e2a6b;font-size:38px;font-weight:800;text-align:center;margin-top:30px;line-height:1.1;padding:0 16px;white-space:nowrap;height:42px;display:flex;align-items:center;justify-content:center}
 .nm span{display:inline-block;white-space:nowrap}
 .nm-line{width:260px;height:4px;background:#d7232f;margin:12px auto 0}
 .sid{color:#3b4a6b;font-size:21px;text-align:center;margin-top:14px;font-weight:600}
-.logos{display:flex;justify-content:center;gap:56px;margin-top:22px}
-.logos img{width:100px;height:100px;object-fit:contain}
-.batch{width:338px;height:88px;margin:36px auto 0;border-radius:44px;background:#d7232f;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.logos{display:flex;justify-content:center;gap:56px;margin-top:16px}
+.logos img{width:92px;height:92px;object-fit:contain}
+.batch{width:338px;height:88px;margin:24px auto 0;border-radius:44px;background:#d7232f;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
 
 .logo-sh{left:616px;top:40px;width:436px;height:246px;border-radius:26px;background:rgba(0,0,20,.22)}
 .logo{left:616px;top:30px;width:436px;height:246px;background:#fff;border-radius:26px;overflow:hidden}
@@ -125,7 +125,7 @@ input[aria-invalid=true]{border-color:var(--red)}
 <div class="ab card">
  <div class="c-head"><div class="c-stripes"></div><b>Count Me In!</b></div>
  <div class="c-rule"></div><div class="c-rule2"></div>
- <div class="photo"><div class="ph-in" id="phin"><canvas class="pc" width="822" height="822"></canvas></div></div>
+ <div class="photo"><div class="ph-in" id="phin"><canvas class="pc" width="924" height="924"></canvas></div></div>
  <div class="nm"><span class="o-name">Your Name Here</span></div>
  <div class="nm-line"></div>
  <div class="sid"><span class="o-id">WUB 30/23/01/35</span></div>
@@ -338,7 +338,7 @@ const makeCard=async()=>{
  // capture an unscaled copy off-screen so the live card does not jump
  const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-2000px;top:0;width:1080px;height:1080px;overflow:hidden';
  const copy=stage.cloneNode(true);copy.removeAttribute('id');copy.classList.remove('solo','fade');copy.style.transform='none';
- const cc=copy.querySelector('.pc');cc.width=cc.height=1096;drawPh(cc,cc.getContext('2d'));
+ const cc=copy.querySelector('.pc');cc.width=cc.height=1232;drawPh(cc,cc.getContext('2d'));
  hold.appendChild(copy);document.body.appendChild(hold);fitName(copy);
  try{if(document.fonts)await document.fonts.ready;
   const canvas=await html2canvas(copy,{width:1080,height:1080,scale:1,backgroundColor:'#0d3a9a',logging:false});
