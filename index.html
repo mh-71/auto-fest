@@ -62,7 +62,7 @@ input[aria-invalid=true]{border-color:var(--red)}
 .stripe.w{background:#fff;height:10px}
 .s-bottom{left:-40px;right:-40px;bottom:-60px;height:130px;background:#fff;transform:rotate(-2.4deg)}
 .s-bottom2{left:-40px;right:-40px;bottom:-24px;height:60px;background:#d7232f;transform:rotate(-2.4deg)}
-.s-credit{position:absolute;right:88px;top:7px;color:#fff;font:600 23px/1 Nunito,sans-serif;letter-spacing:.4px;opacity:.45;white-space:nowrap}
+.s-credit{position:absolute;right:88px;top:7px;color:#fff;font:600 23px/1 Nunito,sans-serif;letter-spacing:.4px;opacity:.22;white-space:nowrap}
 .s-credit b{font-weight:800}
 .ticks{left:46px;top:380px;width:20px}
 .ticks i{display:block;height:2px;background:rgba(255,255,255,.5);margin-bottom:22px}
@@ -89,7 +89,7 @@ input[aria-invalid=true]{border-color:var(--red)}
 .logos img.lg1{width:136px;height:96px}
 .logos img.lg3{width:100px;height:100px}
 .logos img.lg2{width:104px;height:100px}
-.batch{width:338px;height:82px;margin:18px auto 0;border-radius:41px;background:#d7232f;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.batch{width:300px;height:70px;margin:18px auto 0;border-radius:35px;background:#d7232f;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;white-space:nowrap}
 
 .logo-sh{left:616px;top:40px;width:436px;height:246px;border-radius:26px;background:rgba(0,0,20,.22)}
 .logo{left:616px;top:30px;width:436px;height:246px;background:#fff;border-radius:26px;overflow:hidden}
@@ -106,7 +106,7 @@ input[aria-invalid=true]{border-color:var(--red)}
 
 .see{left:634px;top:842px}
 .see b{display:block;font-size:36px;font-weight:800;line-height:1}
-.see em{display:inline-flex;align-items:center;height:82px;margin-top:10px;font-style:normal;background:#d7232f;border-radius:41px;padding:0 30px;font-size:36px;font-weight:800;line-height:1}
+.see em{display:inline-flex;align-items:center;height:70px;margin-top:10px;font-style:normal;background:#d7232f;border-radius:35px;padding:0 28px;font-size:30px;font-weight:800;line-height:1}
 .speedo{left:811px;top:738px;width:340px;height:340px}
 .speedo svg{display:block;width:100%;height:100%}
 </style>
@@ -145,7 +145,7 @@ input[aria-invalid=true]{border-color:var(--red)}
 
 <div class="ab ev">
  <h2>event details</h2><div class="u"></div>
- <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><rect x="5" y="9" width="38" height="34" rx="6"/><path d="M5 19h38M15 4v9M33 4v9"/><g fill="#fff" stroke="none"><rect x="12" y="25" width="5" height="4"/><rect x="21.5" y="25" width="5" height="4"/><rect x="31" y="25" width="5" height="4"/><rect x="12" y="33" width="5" height="4"/><rect x="21.5" y="33" width="5" height="4"/><rect x="31" y="33" width="5" height="4"/></g></svg><div><b>29 January 2027</b><span class="o-time">Friday · 10:00 AM</span></div></div>
+ <div class="row" style="align-items:center"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><rect x="5" y="9" width="38" height="34" rx="6"/><path d="M5 19h38M15 4v9M33 4v9"/><g fill="#fff" stroke="none"><rect x="12" y="25" width="5" height="4"/><rect x="21.5" y="25" width="5" height="4"/><rect x="31" y="25" width="5" height="4"/><rect x="12" y="33" width="5" height="4"/><rect x="21.5" y="33" width="5" height="4"/><rect x="31" y="33" width="5" height="4"/></g></svg><div><b>29 January 2027</b></div></div>
  <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M24 44S9 28 9 18a15 15 0 0 1 30 0c0 10-15 26-15 26z"/><circle cx="24" cy="18" r="5"/></svg><div><b>WUB Field</b><span>World University<br>of Bangladesh</span></div></div>
  <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="4"/><path d="M6 21c6-2 12-3 18-3s12 1 18 3M24 28v15M20 26 8 33M28 26l12 7"/></svg><div><b>organized by</b><span>Department of Automobile<br>Engineering &amp;<br>WUB Automobile Club</span></div></div>
 </div>
@@ -307,6 +307,11 @@ phin.addEventListener('wheel',e=>{if(!img||step!==1)return;e.preventDefault();se
 const fitName=root=>{
  const sp=root.querySelector('.o-name');let fs=38;sp.style.fontSize=fs+'px';
  while(sp.offsetWidth>440&&fs>18){fs--;sp.style.fontSize=fs+'px'}
+ // batch: same size as the WUB Field button, smaller only if the text would not fit
+ const bt=root.querySelector('.o-batch');let bs=30;bt.style.fontSize=bs+'px';
+ const rg=document.createRange();
+ const over=()=>{rg.selectNodeContents(bt);const box=bt.getBoundingClientRect();return box.width&&rg.getBoundingClientRect().width/box.width*300>260};
+ while(over()&&bs>18){bs--;bt.style.fontSize=bs+'px'}
 };
 const txt=()=>{
  stage.querySelector('.o-name').textContent=$('nm').value.trim()||'Your Name Here';
