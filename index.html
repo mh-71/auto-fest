@@ -183,11 +183,29 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <label for="bt">Batch</label><input type="text" id="bt" placeholder="01/A" maxlength="18" required aria-describedby="bterr"><div class="err" id="bterr"></div>
 <button class="btn" id="sb">Submit</button>
 <button class="btn alt" id="rs">Reset</button>
+<p class="note" id="privacy" hidden>When you press Submit, your name, student ID and batch are saved for event attendance. Your photo stays on your phone and is not uploaded.</p>
 </aside>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+// ===== SETTINGS: fill these two in =====
+// GoatCounter site code, e.g. 'wubautofest' for https://wubautofest.goatcounter.com
+const GOATCOUNTER_CODE='wubautofest';
+// Google Apps Script web app URL (ends in /exec)
+const SHEET_URL='';
+// =======================================
+if(GOATCOUNTER_CODE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER_CODE+'.goatcounter.com/count';document.head.appendChild(g)}
+const track=name=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}};
+let lastSent='';
+if(SHEET_URL)document.getElementById('privacy').hidden=false;
+const saveEntry=()=>{
+ if(!SHEET_URL)return;
+ const v=k=>document.getElementById(k).value.trim();
+ const d={name:v('nm'),id:v('id'),batch:v('bt')};
+ const key=JSON.stringify(d);if(key===lastSent)return;lastSent=key;
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:key}).catch(()=>{lastSent=''})}catch(e){lastSent=''}
+};
 {
 const $=s=>document.getElementById(s);
 const stage=$('stage'),wrap=$('wrap');
@@ -300,6 +318,7 @@ $('sb').addEventListener('click',()=>{
  need.forEach(([k,m])=>{if(!$(k).value.trim()){$(k+'err').textContent=m;$(k).setAttribute('aria-invalid','true');first=first||$(k)}});
  if(first){first.focus();return}
  $('out').style.display='none';$('msg').textContent='';show(2);render();
+ track('submit');saveEntry();
 });
 $('ed').addEventListener('click',()=>{show(1);render()});
 document.fonts&&document.fonts.ready.then(txt);txt();
@@ -342,13 +361,13 @@ $('dl').addEventListener('click',async()=>{
  $('apps').hidden=true;const c=await getCard();if(!c)return;const msg=$('msg');
  const dl=dlp?await dlp:null;
  if(dl){
-  try{await dl.save({filename:c.name,data:c.blob});msg.textContent='Saved.'}
+  try{await dl.save({filename:c.name,data:c.blob});msg.textContent='Saved.';track('download')}
   catch(e){msg.textContent='Save was cancelled.';showOut('You can also save the image below.')}
  }else if(isIOS){
-  msg.textContent='Your image is ready.';showOut('Press and hold the image, then tap "Save to Photos".');
+  msg.textContent='Your image is ready.';track('download');showOut('Press and hold the image, then tap "Save to Photos".');
  }else{
   const a=document.createElement('a');a.href=c.url;a.download=c.name;document.body.appendChild(a);a.click();a.remove();
-  msg.textContent='Downloaded: '+c.name;showOut('If the download did not start, right-click the image and choose "Save image as".');
+  msg.textContent='Downloaded: '+c.name;track('download');showOut('If the download did not start, right-click the image and choose "Save image as".');
  }
 });
 
@@ -359,7 +378,7 @@ $('sh').addEventListener('click',async()=>{
  const c=await getCard();if(!c)return;const msg=$('msg');$('apps').hidden=true;
  const file=new File([c.blob],c.name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],text:shareText()});msg.textContent='Shared!';return}
+  try{await navigator.share({files:[file],text:shareText()});msg.textContent='Shared!';track('share');return}
   catch(e){if(e.name==='AbortError'){msg.textContent='Share was cancelled.';return}}
  }
  // no share sheet (most computers): save the image, then offer WhatsApp or Facebook
@@ -367,7 +386,7 @@ $('sh').addEventListener('click',async()=>{
  const u=pageUrl();
  $('toWa').href='https://wa.me/?text='+encodeURIComponent(shareText());
  $('toFb').href=u?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u):'https://www.facebook.com/';
- msg.textContent='';$('apps').hidden=false;
+ msg.textContent='';$('apps').hidden=false;track('share-download');
  showOut(isIOS?'Press and hold the image, then tap "Save to Photos" to attach it.':'This is the image to attach.');
 });
 }
